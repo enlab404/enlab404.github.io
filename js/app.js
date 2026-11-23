@@ -118,6 +118,11 @@
       titulo: 'Pesquisa | EN lab',
       render: paginaPesquisa,
     },
+    '/certificados': {
+      rotulo: 'Certificados',
+      titulo: 'Certificados | EN lab',
+      render: paginaCertificados,
+    },
     '/contatos': {
       rotulo: 'Contatos',
       titulo: 'Contatos | EN lab',
@@ -227,6 +232,7 @@
         '<h3>' + esc(x.cargo) + '</h3>' +
         '<p class="instituicao">' + esc(x.instituicao) + '</p>' +
         '<p class="descricao">' + esc(x.descricao) + '</p>' +
+        (x.arquivo ? '<a class="ler" href="' + esc(x.arquivo) + '" target="_blank" rel="noopener">Ver declaração</a>' : '') +
       '</li>';
     }).join('');
 
@@ -380,6 +386,45 @@
       '<header class="pagina-cabecalho">' +
         '<h1>Pesquisa</h1>' +
         '<p>Iniciação científica, artigos e estudos em andamento, com as perguntas que cada um tenta responder.</p>' +
+      '</header>' +
+      '<div class="pesquisas-lista">' + itens + '</div>' +
+    '</div>';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Página: Certificados                                                */
+  /* ------------------------------------------------------------------ */
+
+  var ROTULO_CATEGORIA = {
+    premiacao: 'Premiação',
+    evento: 'Olimpíada',
+    curso: 'Curso',
+  };
+
+  function porData(a, b) { return a.dataISO < b.dataISO ? 1 : -1; }
+
+  function paginaCertificados() {
+    var lista = dados.certificados.slice().sort(porData);
+
+    var itens = lista.map(function (c) {
+      return '<article class="certificado" data-categoria="' + esc(c.categoria) + '">' +
+        '<div class="meta">' +
+          '<span class="ano">' + esc(c.dataExibicao) + '</span>' +
+          '<span class="modalidade">' + esc(ROTULO_CATEGORIA[c.categoria] || c.categoria) + '</span>' +
+        '</div>' +
+        '<div class="corpo">' +
+          '<h2>' + esc(c.titulo) + '</h2>' +
+          '<p class="orientacao">' + esc(c.instituicao) + '</p>' +
+          (c.descricao ? '<p class="resumo">' + esc(c.descricao) + '</p>' : '') +
+          (c.arquivo ? '<a class="ler" href="' + esc(c.arquivo) + '" target="_blank" rel="noopener">Ver certificado</a>' : '') +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    return '<div class="pagina">' +
+      '<header class="pagina-cabecalho">' +
+        '<h1>Certificados</h1>' +
+        '<p>Cursos concluídos, olimpíadas e premiações.</p>' +
       '</header>' +
       '<div class="pesquisas-lista">' + itens + '</div>' +
     '</div>';
