@@ -63,6 +63,48 @@ window.ENLAB = {
         descricao: 'Desenvolvimento de solução para gestão da farmácia do abrigo, sob orientação do professor Eric de Luna Sales.',
         arquivo: 'assets/certificados/declaracao-extensao-pibex-2025.pdf',
       },
+      {
+        cargo: 'Desenvolvedor full stack (voluntário)',
+        instituicao: 'Coro Alpha, grupo da igreja',
+        periodo: 'out/2025 a dez/2025',
+        descricao: 'Desenvolvimento do aplicativo mobile Coro Alpha, para a organização do coral do grupo, como trabalho voluntário.',
+      },
+      {
+        cargo: 'Desenvolvimento full stack',
+        instituicao: 'Gerens Partners — Inout',
+        periodo: 'jan/2026 a jul/2026',
+        descricao: 'Desenvolvimento do Inout, sistema de gestão que reúne clientes, pedidos, demandas e todo o financeiro da operação em um só lugar.',
+      },
+      {
+        cargo: 'Desenvolvimento full stack',
+        instituicao: 'Gerens Partners — GIC IM',
+        periodo: 'ago/2026 até o momento',
+        descricao: 'Desenvolvimento do GIC IM, CRM com funis em kanban para acompanhar o relacionamento com clientes e prospects.',
+      },
+      {
+        cargo: 'Desenvolvimento full stack',
+        instituicao: 'Gerens Partners — GIC Projetos',
+        periodo: 'ago/2026 a out/2026',
+        descricao: 'Desenvolvimento do GIC Projetos, gestão de fluxos, prazos e entregas de cada projeto em quadros kanban.',
+      },
+      {
+        cargo: 'Desenvolvimento e deploy',
+        instituicao: 'Gerens Partners — Portal Gerens Partners',
+        periodo: 'ago/2026',
+        descricao: 'Desenvolvimento do portal de acesso aos sistemas da Gerens, com painel administrativo para editar os cards.',
+      },
+      {
+        cargo: 'Desenvolvimento full stack',
+        instituicao: '+Maker — Placar +Maker',
+        periodo: 'set/2026 a nov/2026',
+        descricao: 'Desenvolvimento do Placar +Maker, ranking de turmas por pontuação nas aulas de robótica, com módulo de inventário de equipamentos.',
+      },
+      {
+        cargo: 'Desenvolvimento full stack',
+        instituicao: 'Gerens Partners — 2beez',
+        periodo: 'nov/2026 até o momento',
+        descricao: 'Desenvolvimento do 2beez, aplicativo PWA para equipes de campo, com visitas, check-in e pedidos no ponto de venda, em andamento.',
+      },
     ],
     competencias: [
       { grupo: 'Front-end', itens: ['Angular', 'React', 'TypeScript', 'CSS'] },
