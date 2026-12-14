@@ -10,6 +10,8 @@ index.html        → portfólio (menu lateral + área de conteúdo)
 identidade.html   → manual da marca: logo, paleta, tipografia, tom de voz e informações do EN lab
 css/style.css     → todo o visual (paleta, animações e responsivo)
 js/dados.js       → CONTEÚDO: perfil, formação, projetos, pesquisas e contatos
+js/dados.en.js    → tradução para o inglês dos textos de dados.js
+js/preferencias.js → botões de tema (escuro/claro) e idioma (PT/EN), usados pelas duas páginas
 js/app.js         → rotas, menu, abrir/fechar projetos, formulário
 assets/favicon.svg
 assets/marca/     → logos em SVG (horizontal, símbolo e ícone), com texto em curvas
@@ -25,6 +27,14 @@ Quase tudo fica em **`js/dados.js`**:
 - `pesquisas`: trabalhos de pesquisa.
 
 Para adicionar um projeto, copie um bloco `{ ... }`, cole abaixo e altere os campos. O `slug` precisa ser único.
+
+## Versão em inglês
+
+O botão PT/EN no topo troca o idioma, e a escolha fica salva no navegador.
+
+- Os textos de `dados.js` em inglês ficam em **`js/dados.en.js`**. Projetos e pesquisas são casados pelo `slug`, certificados pelo `arquivo`, e formação, experiências e competências pela posição na lista (mantenha a mesma ordem). O que não tiver tradução aparece em português.
+- Os textos fixos do portfólio (menu, botões, formulário) ficam no objeto `TEXTOS` em `js/app.js`.
+- Em `identidade.html`, a versão em inglês de cada texto fica no próprio elemento, no atributo `data-en`.
 
 ## Publicar no GitHub Pages
 

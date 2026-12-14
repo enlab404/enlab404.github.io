@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/preferencias.js"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo" data-pular>Pular para o conteúdo</a>
@@ -19,13 +20,18 @@
     <a href="#/" class="marca" data-logo="40">
       <span class="marca-nome">en<span class="barra-marca">/</span><span class="leve">lab</span></span>
     </a>
-    <button type="button" class="alternar" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    <div class="barra-acoes">
+      <div class="preferencias" data-preferencias></div>
+      <button type="button" class="alternar" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    </div>
   </header>
 
   <aside class="trilho">
     <a href="#/" class="marca marca-trilho" data-logo="48">
       <span class="marca-nome">en<span class="barra-marca">/</span><span class="leve">lab</span></span>
     </a>
+
+    <div class="preferencias" data-preferencias></div>
 
     <nav id="menu-principal" class="menu-principal" aria-label="Menu principal">
       <ul></ul>
@@ -41,6 +47,7 @@
   </noscript>
 
   <script src="js/dados.js"></script>
+  <script src="js/dados.en.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

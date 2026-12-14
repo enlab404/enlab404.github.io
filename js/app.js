@@ -6,7 +6,8 @@
 (function () {
   'use strict';
 
-  var dados = window.ENLAB;
+  var pref = window.ENLAB_PREF;
+  var dados = window.ENLAB; // conteúdo no idioma atual (ver usarIdioma)
   var main = document.getElementById('conteudo');
   var trilho = document.querySelector('.trilho');
   var alternar = document.querySelector('.alternar');
@@ -29,6 +30,175 @@
   function porAno(a, b) { return b.ano - a.ano; }
 
   function semProtocolo(url) { return url.replace(/^https?:\/\/(www\.)?/, ''); }
+
+  /* ------------------------------------------------------------------ */
+  /* Idioma: textos da interface e tradução do conteúdo                  */
+  /* ------------------------------------------------------------------ */
+
+  var TEXTOS = {
+    pt: {
+      pular: 'Pular para o conteúdo',
+      menu: 'Menu',
+      fechar: 'Fechar',
+      identidade: 'Identidade visual',
+      rotaInicio: 'Quem sou eu',
+      tituloInicio: 'EN lab | Efraim Negreiros',
+      rotaComerciais: 'Projetos comerciais',
+      descComerciais: 'Sistemas construídos para clientes e em uso no dia a dia de empresas e equipes.',
+      rotaAcademicos: 'Projetos acadêmicos',
+      descAcademicos: 'Trabalhos de disciplina e estudos práticos desenvolvidos durante a graduação.',
+      rotaExtensao: 'Projetos de extensão',
+      descExtensao: 'Ações com a comunidade: tecnologia e conhecimento aplicados fora da universidade.',
+      rotaPesquisa: 'Pesquisa',
+      descPesquisa: 'Iniciação científica, artigos e estudos em andamento, com as perguntas que cada um tenta responder.',
+      rotaCertificados: 'Certificados',
+      descCertificados: 'Cursos concluídos, olimpíadas e premiações.',
+      rotaContatos: 'Contatos',
+      descContatos: 'Para propostas de projeto, parcerias de pesquisa ou convites para extensão, escreva por aqui ou pelos canais ao lado.',
+      atual: 'atual',
+      verDeclaracao: 'Ver declaração',
+      verProjetos: 'Ver projetos',
+      entrarContato: 'Entrar em contato',
+      formacao: 'Formação acadêmica',
+      experiencia: 'Experiência',
+      ferramentas: 'Ferramentas que uso',
+      projeto: 'projeto',
+      projetos: 'projetos',
+      nenhumProjeto: 'Nenhum projeto nesta categoria ainda.',
+      abrirProjeto: 'Abrir projeto',
+      verCodigo: 'Ver código',
+      papel: 'Papel',
+      parceiro: 'Parceiro',
+      tecnologias: 'Tecnologias',
+      orientacao: 'Orientação: ',
+      palavrasChave: 'Palavras-chave',
+      lerTrabalho: 'Ler o trabalho completo',
+      verCertificado: 'Ver certificado',
+      outrosCanais: 'Outros canais',
+      email: 'E-mail',
+      lattes: 'Currículo Lattes',
+      abrirCurriculo: 'Abrir currículo',
+      nome: 'Nome',
+      assunto: 'Assunto',
+      mensagem: 'Mensagem',
+      erroNome: 'Informe seu nome.',
+      erroEmail: 'Informe um e-mail válido, como nome@exemplo.com.',
+      erroAssunto: 'Informe o assunto.',
+      erroMensagem: 'Escreva pelo menos 10 caracteres.',
+      enviar: 'Enviar mensagem',
+      enviando: 'Enviando…',
+      prontaEmail: 'Mensagem pronta no seu e-mail',
+      enviada: 'Mensagem enviada',
+      textoEmail: 'Seu aplicativo de e-mail foi aberto com a mensagem preenchida. É só enviar por lá.',
+      textoEnviada: 'Obrigado pelo contato. A resposta chega no e-mail que você informou.',
+      outraMensagem: 'Escrever outra mensagem',
+      erroEnvio: 'A mensagem não foi enviada porque o servidor não respondeu. Tente de novo em alguns minutos ou escreva direto para ',
+      // Situações e categorias: os valores em dados.js continuam em português; aqui só muda o que aparece.
+      situacoes: {},
+      categorias: { premiacao: 'Premiação', evento: 'Olimpíada', curso: 'Curso' },
+    },
+    en: {
+      pular: 'Skip to content',
+      menu: 'Menu',
+      fechar: 'Close',
+      identidade: 'Visual identity',
+      rotaInicio: 'About me',
+      tituloInicio: 'EN lab | Efraim Negreiros',
+      rotaComerciais: 'Commercial projects',
+      descComerciais: 'Systems built for clients and used every day by companies and teams.',
+      rotaAcademicos: 'Academic projects',
+      descAcademicos: 'Coursework and hands-on studies developed during my degrees.',
+      rotaExtensao: 'Outreach projects',
+      descExtensao: 'Work with the community: technology and knowledge applied outside the university.',
+      rotaPesquisa: 'Research',
+      descPesquisa: 'Undergraduate research, papers and ongoing studies, with the questions each one tries to answer.',
+      rotaCertificados: 'Certificates',
+      descCertificados: 'Completed courses, olympiads and awards.',
+      rotaContatos: 'Contact',
+      descContatos: 'For project proposals, research partnerships or outreach invitations, write here or use the channels alongside.',
+      atual: 'present',
+      verDeclaracao: 'View statement',
+      verProjetos: 'See projects',
+      entrarContato: 'Get in touch',
+      formacao: 'Education',
+      experiencia: 'Experience',
+      ferramentas: 'Tools I use',
+      projeto: 'project',
+      projetos: 'projects',
+      nenhumProjeto: 'No projects in this category yet.',
+      abrirProjeto: 'Open project',
+      verCodigo: 'View code',
+      papel: 'Role',
+      parceiro: 'Partner',
+      tecnologias: 'Technologies',
+      orientacao: 'Advisor: ',
+      palavrasChave: 'Keywords',
+      lerTrabalho: 'Read the full paper',
+      verCertificado: 'View certificate',
+      outrosCanais: 'Other channels',
+      email: 'Email',
+      lattes: 'Lattes CV',
+      abrirCurriculo: 'Open CV',
+      nome: 'Name',
+      assunto: 'Subject',
+      mensagem: 'Message',
+      erroNome: 'Enter your name.',
+      erroEmail: 'Enter a valid email, like name@example.com.',
+      erroAssunto: 'Enter a subject.',
+      erroMensagem: 'Write at least 10 characters.',
+      enviar: 'Send message',
+      enviando: 'Sending…',
+      prontaEmail: 'Your message is ready in your email app',
+      enviada: 'Message sent',
+      textoEmail: 'Your email app opened with the message filled in. Just send it from there.',
+      textoEnviada: 'Thanks for reaching out. The reply will go to the email you entered.',
+      outraMensagem: 'Write another message',
+      erroEnvio: 'The message was not sent because the server did not respond. Try again in a few minutes or write directly to ',
+      situacoes: {
+        'Em andamento': 'In progress',
+        'Em produção': 'In production',
+        'Concluído': 'Completed',
+        'Concluída': 'Completed',
+        'Publicada': 'Published',
+      },
+      categorias: { premiacao: 'Award', evento: 'Olympiad', curso: 'Course' },
+    },
+  };
+
+  var idioma = 'pt';
+  function t(chave) { return TEXTOS[idioma][chave]; }
+  function situacao(valor) { return TEXTOS[idioma].situacoes[valor] || valor; }
+
+  // Junta o conteúdo em português com a tradução de js/dados.en.js.
+  // Listas de objetos são casadas pela posição, ou pelo slug/arquivo quando a tradução é um objeto.
+  // O que não tiver tradução continua em português.
+  function mesclar(base, trad) {
+    if (trad == null) return base;
+    if (Array.isArray(base)) {
+      if (Array.isArray(trad)) {
+        if (!base.length || typeof base[0] !== 'object') return trad;
+        return base.map(function (item, i) { return mesclar(item, trad[i]); });
+      }
+      return base.map(function (item) { return mesclar(item, trad[item.slug || item.arquivo]); });
+    }
+    if (typeof base === 'object' && typeof trad === 'object') {
+      var r = {};
+      Object.keys(base).forEach(function (k) { r[k] = mesclar(base[k], trad[k]); });
+      return r;
+    }
+    return trad;
+  }
+
+  var traduzido = null;
+  function usarIdioma(novo) {
+    idioma = novo === 'en' ? 'en' : 'pt';
+    if (idioma === 'en') {
+      traduzido = traduzido || mesclar(window.ENLAB, window.ENLAB_EN || {});
+      dados = traduzido;
+    } else {
+      dados = window.ENLAB;
+    }
+  }
 
   /* ------------------------------------------------------------------ */
   /* Logo Órbita (SVG). Com "animar", o elétron percorre a órbita.       */
@@ -75,7 +245,7 @@
           '</g>' +
           eletronFixo +
         '</g>' +
-        '<text x="60" y="73" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="38" font-weight="700" fill="#E6EEF7">en</text>' +
+        '<text x="60" y="73" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="38" font-weight="700" style="fill: var(--nevoa)">en</text>' +
       '</svg></span>';
   }
 
@@ -85,51 +255,40 @@
 
   var ROTAS = {
     '/': {
-      rotulo: 'Quem sou eu',
-      titulo: 'EN lab | Efraim Negreiros',
+      rotulo: 'rotaInicio',
+      titulo: function () { return t('tituloInicio'); },
       render: paginaQuemSouEu,
     },
     '/projetos/comerciais': {
-      rotulo: 'Projetos comerciais',
-      titulo: 'Projetos comerciais | EN lab',
-      render: function () {
-        return paginaProjetos('comercial', 'Projetos comerciais',
-          'Sistemas construídos para clientes e em uso no dia a dia de empresas e equipes.');
-      },
+      rotulo: 'rotaComerciais',
+      render: function () { return paginaProjetos('comercial', t('rotaComerciais'), t('descComerciais')); },
     },
     '/projetos/academicos': {
-      rotulo: 'Projetos acadêmicos',
-      titulo: 'Projetos acadêmicos | EN lab',
-      render: function () {
-        return paginaProjetos('academico', 'Projetos acadêmicos',
-          'Trabalhos de disciplina e estudos práticos desenvolvidos durante a graduação.');
-      },
+      rotulo: 'rotaAcademicos',
+      render: function () { return paginaProjetos('academico', t('rotaAcademicos'), t('descAcademicos')); },
     },
     '/projetos/extensao': {
-      rotulo: 'Projetos de extensão',
-      titulo: 'Projetos de extensão | EN lab',
-      render: function () {
-        return paginaProjetos('extensao', 'Projetos de extensão',
-          'Ações com a comunidade: tecnologia e conhecimento aplicados fora da universidade.');
-      },
+      rotulo: 'rotaExtensao',
+      render: function () { return paginaProjetos('extensao', t('rotaExtensao'), t('descExtensao')); },
     },
     '/pesquisa': {
-      rotulo: 'Pesquisa',
-      titulo: 'Pesquisa | EN lab',
+      rotulo: 'rotaPesquisa',
       render: paginaPesquisa,
     },
     '/certificados': {
-      rotulo: 'Certificados',
-      titulo: 'Certificados | EN lab',
+      rotulo: 'rotaCertificados',
       render: paginaCertificados,
     },
     '/contatos': {
-      rotulo: 'Contatos',
-      titulo: 'Contatos | EN lab',
+      rotulo: 'rotaContatos',
       render: paginaContatos,
       depois: ligarFormulario,
     },
   };
+
+  function tituloDaRota(rota) {
+    return rota.titulo ? rota.titulo() : t(rota.rotulo) + ' | EN lab';
+  }
 
   function caminhoAtual() {
     var hash = location.hash || '';
@@ -141,7 +300,7 @@
   function montarMenu() {
     listaMenu.innerHTML = Object.keys(ROTAS).map(function (caminho) {
       return '<li><a href="#' + caminho + '" data-caminho="' + caminho + '">' +
-        '<span class="marcador" aria-hidden="true"></span>' + esc(ROTAS[caminho].rotulo) + '</a></li>';
+        '<span class="marcador" aria-hidden="true"></span>' + esc(t(ROTAS[caminho].rotulo)) + '</a></li>';
     }).join('');
   }
 
@@ -156,19 +315,19 @@
 
   var primeiraCarga = true;
 
-  function navegar() {
+  function navegar(manterPosicao) {
     // Um hash que não é rota (ex.: "#conteudo") não troca a página.
-    if (location.hash && location.hash.indexOf('#/') !== 0) return;
+    if (location.hash && location.hash.indexOf('#/') !== 0 && manterPosicao !== true) return;
 
     var caminho = caminhoAtual();
     var rota = ROTAS[caminho];
     main.innerHTML = rota.render();
     if (rota.depois) rota.depois();
-    document.title = rota.titulo;
+    document.title = tituloDaRota(rota);
     marcarAtivo(caminho);
     fecharMenu();
 
-    if (!primeiraCarga) {
+    if (!primeiraCarga && manterPosicao !== true) {
       window.scrollTo(0, 0);
       main.focus({ preventScroll: true });
     }
@@ -182,7 +341,7 @@
   function abrirMenu(aberto) {
     trilho.classList.toggle('aberto', aberto);
     alternar.setAttribute('aria-expanded', String(aberto));
-    alternar.textContent = aberto ? 'Fechar' : 'Menu';
+    alternar.textContent = aberto ? t('fechar') : t('menu');
   }
   function fecharMenu() { abrirMenu(false); }
 
@@ -217,11 +376,11 @@
       var emAndamento = f.situacao === 'Em andamento' || f.fim == null;
       return '<li>' +
         '<span class="no' + (emAndamento ? ' atual' : '') + '" aria-hidden="true"></span>' +
-        '<p class="periodo">' + f.inicio + '–' + (f.fim == null ? 'atual' : f.fim) + '</p>' +
+        '<p class="periodo">' + f.inicio + '–' + (f.fim == null ? t('atual') : f.fim) + '</p>' +
         '<h3>' + esc(f.curso) + '</h3>' +
         '<p class="instituicao">' + esc(f.instituicao) + '</p>' +
         '<p class="descricao">' + esc(f.descricao) + '</p>' +
-        '<span class="situacao" data-viva="' + emAndamento + '">' + esc(f.situacao) + '</span>' +
+        '<span class="situacao" data-viva="' + emAndamento + '">' + esc(situacao(f.situacao)) + '</span>' +
       '</li>';
     }).join('');
 
@@ -232,7 +391,7 @@
         '<h3>' + esc(x.cargo) + '</h3>' +
         '<p class="instituicao">' + esc(x.instituicao) + '</p>' +
         '<p class="descricao">' + esc(x.descricao) + '</p>' +
-        (x.arquivo ? '<a class="ler" href="' + esc(x.arquivo) + '" target="_blank" rel="noopener">Ver declaração</a>' : '') +
+        (x.arquivo ? '<a class="ler" href="' + esc(x.arquivo) + '" target="_blank" rel="noopener">' + t('verDeclaracao') + '</a>' : '') +
       '</li>';
     }).join('');
 
@@ -250,8 +409,8 @@
           '<p class="titulo">' + esc(p.titulo) + '</p>' +
           '<div class="resumo">' + p.resumo.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
           '<div class="acoes">' +
-            '<a class="botao botao-principal" href="#/projetos/comerciais">Ver projetos</a>' +
-            '<a class="botao botao-contorno" href="#/contatos">Entrar em contato</a>' +
+            '<a class="botao botao-principal" href="#/projetos/comerciais">' + t('verProjetos') + '</a>' +
+            '<a class="botao botao-contorno" href="#/contatos">' + t('entrarContato') + '</a>' +
           '</div>' +
         '</div>' +
         '<div class="heroi-orbita" aria-hidden="true">' +
@@ -260,19 +419,19 @@
       '</section>' +
 
       '<section class="bloco" aria-labelledby="titulo-formacao">' +
-        '<h2 id="titulo-formacao">Formação acadêmica</h2>' +
+        '<h2 id="titulo-formacao">' + t('formacao') + '</h2>' +
         '<ol class="linha-tempo">' + formacao + '</ol>' +
       '</section>' +
 
       (experiencias
         ? '<section class="bloco" aria-labelledby="titulo-experiencia">' +
-            '<h2 id="titulo-experiencia">Experiência</h2>' +
+            '<h2 id="titulo-experiencia">' + t('experiencia') + '</h2>' +
             '<ol class="linha-tempo">' + experiencias + '</ol>' +
           '</section>'
         : '') +
 
       '<section class="bloco" aria-labelledby="titulo-competencias">' +
-        '<h2 id="titulo-competencias">Ferramentas que uso</h2>' +
+        '<h2 id="titulo-competencias">' + t('ferramentas') + '</h2>' +
         '<dl class="competencias">' + competencias + '</dl>' +
       '</section>';
   }
@@ -287,11 +446,11 @@
     var cabecalho = '<header class="pagina-cabecalho">' +
       '<h1>' + esc(titulo) + '</h1>' +
       '<p>' + esc(descricao) + '</p>' +
-      '<span class="contagem">' + lista.length + ' ' + (lista.length === 1 ? 'projeto' : 'projetos') + '</span>' +
+      '<span class="contagem">' + lista.length + ' ' + (lista.length === 1 ? t('projeto') : t('projetos')) + '</span>' +
     '</header>';
 
     if (lista.length === 0) {
-      return '<div class="pagina">' + cabecalho + '<div class="aviso"><p>Nenhum projeto nesta categoria ainda.</p></div></div>';
+      return '<div class="pagina">' + cabecalho + '<div class="aviso"><p>' + t('nenhumProjeto') + '</p></div></div>';
     }
 
     var itens = lista.map(function (p) {
@@ -299,8 +458,8 @@
       var links = '';
       if (p.links && (p.links.demo || p.links.repositorio)) {
         links = '<p class="links">' +
-          (p.links.demo ? '<a href="' + esc(p.links.demo) + '" target="_blank" rel="noopener" tabindex="-1">Abrir projeto</a>' : '') +
-          (p.links.repositorio ? '<a href="' + esc(p.links.repositorio) + '" target="_blank" rel="noopener" tabindex="-1">Ver código</a>' : '') +
+          (p.links.demo ? '<a href="' + esc(p.links.demo) + '" target="_blank" rel="noopener" tabindex="-1">' + t('abrirProjeto') + '</a>' : '') +
+          (p.links.repositorio ? '<a href="' + esc(p.links.repositorio) + '" target="_blank" rel="noopener" tabindex="-1">' + t('verCodigo') + '</a>' : '') +
         '</p>';
       }
       return '<li class="projeto">' +
@@ -311,7 +470,7 @@
             '<span class="resumo">' + esc(p.resumo) + '</span>' +
           '</span>' +
           '<span class="lado">' +
-            '<span class="situacao" data-viva="' + (p.situacao !== 'Concluído') + '">' + esc(p.situacao) + '</span>' +
+            '<span class="situacao" data-viva="' + (p.situacao !== 'Concluído') + '">' + esc(situacao(p.situacao)) + '</span>' +
             '<span class="sinal" aria-hidden="true"></span>' +
           '</span>' +
         '</button>' +
@@ -319,10 +478,10 @@
           '<div class="detalhes-interno">' +
             '<p class="descricao">' + esc(p.descricao) + '</p>' +
             '<dl class="ficha">' +
-              '<div><dt>Papel</dt><dd>' + esc(p.papel) + '</dd></div>' +
-              (p.parceiro ? '<div><dt>Parceiro</dt><dd>' + esc(p.parceiro) + '</dd></div>' : '') +
+              '<div><dt>' + t('papel') + '</dt><dd>' + esc(p.papel) + '</dd></div>' +
+              (p.parceiro ? '<div><dt>' + t('parceiro') + '</dt><dd>' + esc(p.parceiro) + '</dd></div>' : '') +
             '</dl>' +
-            '<ul class="etiquetas" aria-label="Tecnologias">' +
+            '<ul class="etiquetas" aria-label="' + t('tecnologias') + '">' +
               p.stack.map(function (t) { return '<li class="etiqueta">' + esc(t) + '</li>'; }).join('') +
             '</ul>' +
             links +
@@ -370,22 +529,22 @@
         '<div class="corpo">' +
           '<h2>' + esc(p.titulo) + '</h2>' +
           '<p class="resumo">' + esc(p.resumo) + '</p>' +
-          '<p class="orientacao">Orientação: ' + esc(p.orientacao) + '</p>' +
+          '<p class="orientacao">' + t('orientacao') + esc(p.orientacao) + '</p>' +
           '<div class="rodape">' +
-            '<ul class="etiquetas" aria-label="Palavras-chave">' +
+            '<ul class="etiquetas" aria-label="' + t('palavrasChave') + '">' +
               p.palavrasChave.map(function (k) { return '<li class="etiqueta">' + esc(k) + '</li>'; }).join('') +
             '</ul>' +
-            '<span class="situacao" data-viva="' + (p.situacao === 'Em andamento') + '">' + esc(p.situacao) + '</span>' +
+            '<span class="situacao" data-viva="' + (p.situacao === 'Em andamento') + '">' + esc(situacao(p.situacao)) + '</span>' +
           '</div>' +
-          (p.link ? '<a class="ler" href="' + esc(p.link) + '" target="_blank" rel="noopener">Ler o trabalho completo</a>' : '') +
+          (p.link ? '<a class="ler" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + t('lerTrabalho') + '</a>' : '') +
         '</div>' +
       '</article>';
     }).join('');
 
     return '<div class="pagina">' +
       '<header class="pagina-cabecalho">' +
-        '<h1>Pesquisa</h1>' +
-        '<p>Iniciação científica, artigos e estudos em andamento, com as perguntas que cada um tenta responder.</p>' +
+        '<h1>' + t('rotaPesquisa') + '</h1>' +
+        '<p>' + t('descPesquisa') + '</p>' +
       '</header>' +
       '<div class="pesquisas-lista">' + itens + '</div>' +
     '</div>';
@@ -394,12 +553,6 @@
   /* ------------------------------------------------------------------ */
   /* Página: Certificados                                                */
   /* ------------------------------------------------------------------ */
-
-  var ROTULO_CATEGORIA = {
-    premiacao: 'Premiação',
-    evento: 'Olimpíada',
-    curso: 'Curso',
-  };
 
   function porData(a, b) { return a.dataISO < b.dataISO ? 1 : -1; }
 
@@ -410,21 +563,21 @@
       return '<article class="certificado" data-categoria="' + esc(c.categoria) + '">' +
         '<div class="meta">' +
           '<span class="ano">' + esc(c.dataExibicao) + '</span>' +
-          '<span class="modalidade">' + esc(ROTULO_CATEGORIA[c.categoria] || c.categoria) + '</span>' +
+          '<span class="modalidade">' + esc(t('categorias')[c.categoria] || c.categoria) + '</span>' +
         '</div>' +
         '<div class="corpo">' +
           '<h2>' + esc(c.titulo) + '</h2>' +
           '<p class="orientacao">' + esc(c.instituicao) + '</p>' +
           (c.descricao ? '<p class="resumo">' + esc(c.descricao) + '</p>' : '') +
-          (c.arquivo ? '<a class="ler" href="' + esc(c.arquivo) + '" target="_blank" rel="noopener">Ver certificado</a>' : '') +
+          (c.arquivo ? '<a class="ler" href="' + esc(c.arquivo) + '" target="_blank" rel="noopener">' + t('verCertificado') + '</a>' : '') +
         '</div>' +
       '</article>';
     }).join('');
 
     return '<div class="pagina">' +
       '<header class="pagina-cabecalho">' +
-        '<h1>Certificados</h1>' +
-        '<p>Cursos concluídos, olimpíadas e premiações.</p>' +
+        '<h1>' + t('rotaCertificados') + '</h1>' +
+        '<p>' + t('descCertificados') + '</p>' +
       '</header>' +
       '<div class="pesquisas-lista">' + itens + '</div>' +
     '</div>';
@@ -455,18 +608,18 @@
     var c = dados.perfil.contatos;
     return '<div class="pagina">' +
       '<header class="pagina-cabecalho">' +
-        '<h1>Contatos</h1>' +
-        '<p>Para propostas de projeto, parcerias de pesquisa ou convites para extensão, escreva por aqui ou pelos canais ao lado.</p>' +
+        '<h1>' + t('rotaContatos') + '</h1>' +
+        '<p>' + t('descContatos') + '</p>' +
       '</header>' +
       '<div class="contato-grade">' +
         '<div class="contato-area">' + formularioHtml() + '</div>' +
         '<aside aria-labelledby="titulo-canais">' +
-          '<h2 id="titulo-canais" class="canais-titulo">Outros canais</h2>' +
+          '<h2 id="titulo-canais" class="canais-titulo">' + t('outrosCanais') + '</h2>' +
           '<dl class="canais">' +
-            '<div><dt>E-mail</dt><dd><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></dd></div>' +
+            '<div><dt>' + t('email') + '</dt><dd><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></dd></div>' +
             '<div><dt>GitHub</dt><dd><a href="' + esc(c.github) + '" target="_blank" rel="noopener">' + esc(semProtocolo(c.github)) + '</a></dd></div>' +
             '<div><dt>LinkedIn</dt><dd><a href="' + esc(c.linkedin) + '" target="_blank" rel="noopener">' + esc(semProtocolo(c.linkedin)) + '</a></dd></div>' +
-            '<div><dt>Currículo Lattes</dt><dd><a href="' + esc(c.lattes) + '" target="_blank" rel="noopener">Abrir currículo</a></dd></div>' +
+            '<div><dt>' + t('lattes') + '</dt><dd><a href="' + esc(c.lattes) + '" target="_blank" rel="noopener">' + t('abrirCurriculo') + '</a></dd></div>' +
           '</dl>' +
         '</aside>' +
       '</div>' +
@@ -475,22 +628,20 @@
 
   function formularioHtml() {
     return '<form class="contato-form" novalidate>' +
-      campo('nome', 'Nome', 'text', 'autocomplete="name"', 'Informe seu nome.') +
-      campo('email', 'E-mail', 'email', 'autocomplete="email"', 'Informe um e-mail válido, como nome@exemplo.com.') +
-      campo('assunto', 'Assunto', 'text', '', 'Informe o assunto.') +
-      campo('mensagem', 'Mensagem', 'textarea', '', 'Escreva pelo menos 10 caracteres.') +
+      campo('nome', t('nome'), 'text', 'autocomplete="name"', t('erroNome')) +
+      campo('email', t('email'), 'email', 'autocomplete="email"', t('erroEmail')) +
+      campo('assunto', t('assunto'), 'text', '', t('erroAssunto')) +
+      campo('mensagem', t('mensagem'), 'textarea', '', t('erroMensagem')) +
       '<p class="erro geral" role="alert" hidden></p>' +
-      '<button type="submit" class="botao botao-principal">Enviar mensagem</button>' +
+      '<button type="submit" class="botao botao-principal">' + t('enviar') + '</button>' +
     '</form>';
   }
 
   function sucessoHtml(viaEmail) {
     return '<div class="aviso sucesso" role="status">' +
-      '<h2>' + (viaEmail ? 'Mensagem pronta no seu e-mail' : 'Mensagem enviada') + '</h2>' +
-      '<p>' + (viaEmail
-        ? 'Seu aplicativo de e-mail foi aberto com a mensagem preenchida. É só enviar por lá.'
-        : 'Obrigado pelo contato. A resposta chega no e-mail que você informou.') + '</p>' +
-      '<button type="button" class="botao botao-contorno" data-nova>Escrever outra mensagem</button>' +
+      '<h2>' + (viaEmail ? t('prontaEmail') : t('enviada')) + '</h2>' +
+      '<p>' + (viaEmail ? t('textoEmail') : t('textoEnviada')) + '</p>' +
+      '<button type="button" class="botao botao-contorno" data-nova>' + t('outraMensagem') + '</button>' +
     '</div>';
   }
 
@@ -546,7 +697,7 @@
 
       var botao = form.querySelector('button[type="submit"]');
       botao.disabled = true;
-      botao.textContent = 'Enviando…';
+      botao.textContent = t('enviando');
 
       fetch(endpoint, {
         method: 'POST',
@@ -556,10 +707,10 @@
         if (!r.ok) throw new Error('status ' + r.status);
         mostrarSucesso(false);
       }).catch(function () {
-        erroGeral.textContent = 'A mensagem não foi enviada porque o servidor não respondeu. Tente de novo em alguns minutos ou escreva direto para ' + dados.perfil.contatos.email + '.';
+        erroGeral.textContent = t('erroEnvio') + dados.perfil.contatos.email + '.';
         erroGeral.hidden = false;
         botao.disabled = false;
-        botao.textContent = 'Enviar mensagem';
+        botao.textContent = t('enviar');
       });
     });
 
@@ -580,11 +731,27 @@
   document.querySelectorAll('[data-logo]').forEach(function (el) {
     el.insertAdjacentHTML('afterbegin', logoOrbita({ tamanho: Number(el.getAttribute('data-logo')) }));
   });
-  document.querySelector('.trilho-rodape').innerHTML =
-    esc(dados.perfil.nome) + '<br>' + esc(dados.perfil.localizacao) +
-    '<br><a class="link-identidade" href="identidade.html">Identidade visual</a>';
 
-  montarMenu();
+  // Textos fixos da moldura (link de pular, menu, rodapé do trilho).
+  function montarMoldura() {
+    document.querySelector('[data-pular]').textContent = t('pular');
+    alternar.textContent = trilho.classList.contains('aberto') ? t('fechar') : t('menu');
+    document.querySelector('.trilho-rodape').innerHTML =
+      esc(dados.perfil.nome) + '<br>' + esc(dados.perfil.localizacao) +
+      '<br><a class="link-identidade" href="identidade.html">' + t('identidade') + '</a>';
+    montarMenu();
+  }
+
+  usarIdioma(pref ? pref.idioma() : 'pt');
+  montarMoldura();
   window.addEventListener('hashchange', navegar);
   navegar();
+
+  if (pref) {
+    pref.aoMudarIdioma(function (novo) {
+      usarIdioma(novo);
+      montarMoldura();
+      navegar(true);
+    });
+  }
 })();

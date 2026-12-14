@@ -17,6 +17,13 @@
   --texto-suave: #A3B3CC;
   --texto-apagado: #7485A3;
   --degrade: linear-gradient(135deg, var(--marinho-profundo) 0%, var(--oceano) 100%);
+  --borda-forte: #2A3A5E;
+  --sobre-ciano: #05070D;
+  --fundo-trilho: linear-gradient(180deg, #05070D 0%, #070B18 100%);
+  --fundo-barra: rgba(5, 7, 13, 0.92);
+  --ouro: #F2C14E;
+  --ouro-borda: rgba(242, 193, 78, 0.4);
+  --erro: #FF9AAE;
 
   --fonte: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fonte-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -24,6 +31,28 @@
   --trilho: 272px;
   --conteudo: 880px;
   color-scheme: dark;
+}
+
+/* Tema claro: as mesmas peças, com fundo Gelo e texto Marinho. */
+:root[data-tema='claro'] {
+  --abismo: #F2F5FA;
+  --casco: #FFFFFF;
+  --casco-borda: #D6DEEA;
+  --marinho-profundo: #DCE6F6;
+  --ciano: #007A96;
+  --ciano-luz: #00A3BF;
+  --nevoa: #0A1A3F;
+  --texto-suave: #3B4C6B;
+  --texto-apagado: #5A6A87;
+  --degrade: linear-gradient(135deg, #E4ECF9 0%, #C9DBF7 100%);
+  --borda-forte: #B6C3D7;
+  --sobre-ciano: #FFFFFF;
+  --fundo-trilho: linear-gradient(180deg, #F7F9FC 0%, #EBF0F7 100%);
+  --fundo-barra: rgba(242, 245, 250, 0.92);
+  --ouro: #946200;
+  --ouro-borda: rgba(148, 98, 0, 0.4);
+  --erro: #B8223F;
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -96,10 +125,10 @@ button { font: inherit; color: inherit; }
   font-weight: 600; font-size: 0.95rem; text-decoration: none; cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
-.botao-principal { background: var(--ciano); color: var(--abismo); }
-.botao-principal:hover { background: var(--ciano-luz); color: var(--abismo); }
+.botao-principal { background: var(--ciano); color: var(--sobre-ciano); }
+.botao-principal:hover { background: var(--ciano-luz); color: var(--sobre-ciano); }
 .botao-principal:disabled { opacity: 0.6; cursor: progress; }
-.botao-contorno { border-color: #2A3A5E; color: var(--nevoa); background: transparent; }
+.botao-contorno { border-color: var(--borda-forte); color: var(--nevoa); background: transparent; }
 .botao-contorno:hover { border-color: var(--ciano); color: var(--ciano-luz); }
 
 .aviso {
@@ -115,9 +144,9 @@ button { font: inherit; color: inherit; }
 
 .pular {
   position: fixed; left: 16px; top: -60px; z-index: 50;
-  background: var(--ciano); color: var(--abismo); padding: 10px 16px; border-radius: 8px; font-weight: 600;
+  background: var(--ciano); color: var(--sobre-ciano); padding: 10px 16px; border-radius: 8px; font-weight: 600;
 }
-.pular:focus { top: 16px; color: var(--abismo); }
+.pular:focus { top: 16px; color: var(--sobre-ciano); }
 
 .marca { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--nevoa); }
 .marca:hover { color: var(--nevoa); }
@@ -130,7 +159,7 @@ button { font: inherit; color: inherit; }
   display: flex; flex-direction: column; gap: 56px;
   padding: 40px 22px 32px;
   border-right: 1px solid var(--casco-borda);
-  background: linear-gradient(180deg, var(--abismo) 0%, #070B18 100%);
+  background: var(--fundo-trilho);
   z-index: 20;
 }
 
@@ -144,7 +173,7 @@ button { font: inherit; color: inherit; }
 .menu-principal a:hover { color: var(--nevoa); background: rgba(31, 79, 168, 0.12); }
 .marcador {
   width: 18px; height: 8px; flex: none;
-  border: 1.5px solid #2A3A5E; border-radius: 50%;
+  border: 1.5px solid var(--borda-forte); border-radius: 50%;
   transform: rotate(-25deg);
   position: relative;
   transition: border-color 0.2s;
@@ -162,6 +191,27 @@ button { font: inherit; color: inherit; }
 
 main { margin-left: var(--trilho); min-height: 100vh; outline: none; }
 
+/* ---------- Tema e idioma ---------- */
+
+.preferencias { display: flex; align-items: center; gap: 8px; }
+.trilho .preferencias { margin-top: -28px; }
+.pref-botao, .pref-idioma {
+  height: 36px; border: 1px solid var(--borda-forte); border-radius: 999px; background: transparent;
+}
+.pref-botao {
+  width: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  color: var(--texto-suave); cursor: pointer; transition: color 0.2s, border-color 0.2s;
+}
+.pref-botao:hover { color: var(--ciano-luz); border-color: var(--ciano); }
+.pref-idioma { display: inline-flex; padding: 3px; gap: 2px; }
+.pref-idioma button {
+  height: 28px; min-width: 36px; padding: 0 8px; border: none; border-radius: 999px; background: transparent;
+  font-family: var(--fonte-mono); font-size: 0.75rem; color: var(--texto-apagado); cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+.pref-idioma button:hover { color: var(--nevoa); }
+.pref-idioma button[aria-pressed='true'] { background: var(--ciano); color: var(--sobre-ciano); }
+
 .barra { display: none; }
 
 @media (max-width: 960px) {
@@ -169,12 +219,14 @@ main { margin-left: var(--trilho); min-height: 100vh; outline: none; }
     display: flex; align-items: center; justify-content: space-between;
     position: sticky; top: 0; z-index: 30;
     height: 68px; padding: 0 20px;
-    background: rgba(5, 7, 13, 0.92); backdrop-filter: blur(10px);
+    background: var(--fundo-barra); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--casco-borda);
   }
+  .barra-acoes { display: flex; align-items: center; gap: 10px; }
+  .trilho .preferencias { display: none; }
   .alternar {
     height: 40px; padding: 0 18px; border-radius: 999px;
-    border: 1px solid #2A3A5E; background: transparent; cursor: pointer; font-size: 0.9rem;
+    border: 1px solid var(--borda-forte); background: transparent; cursor: pointer; font-size: 0.9rem;
   }
   .trilho {
     top: 68px; width: 100%; border-right: none; gap: 32px; padding: 24px 20px 32px;
@@ -329,10 +381,10 @@ main { margin-left: var(--trilho); min-height: 100vh; outline: none; }
 .certificado .orientacao { font-size: 0.92rem; color: var(--nevoa); }
 .certificado .ler { font-weight: 500; }
 
-.certificado[data-categoria='premiacao'] .ano { color: #F2C14E; }
+.certificado[data-categoria='premiacao'] .ano { color: var(--ouro); }
 .certificado[data-categoria='premiacao'] .modalidade {
-  display: inline-flex; align-self: flex-start; color: #F2C14E;
-  border: 1px solid rgba(242, 193, 78, 0.4); border-radius: 999px; padding: 2px 12px;
+  display: inline-flex; align-self: flex-start; color: var(--ouro);
+  border: 1px solid var(--ouro-borda); border-radius: 999px; padding: 2px 12px;
 }
 
 @media (max-width: 720px) {
@@ -354,10 +406,10 @@ main { margin-left: var(--trilho); min-height: 100vh; outline: none; }
   padding: 12px 14px; transition: border-color 0.2s;
 }
 .campo textarea { resize: vertical; min-height: 140px; }
-.campo input:hover, .campo textarea:hover { border-color: #2A3A5E; }
+.campo input:hover, .campo textarea:hover { border-color: var(--borda-forte); }
 .campo input:focus-visible, .campo textarea:focus-visible { outline: none; border-color: var(--ciano); box-shadow: 0 0 0 3px rgba(0, 209, 224, 0.18); }
 .campo [aria-invalid='true'] { border-color: #F2728B; }
-.erro { color: #FF9AAE; font-size: 0.88rem; }
+.erro { color: var(--erro); font-size: 0.88rem; }
 .erro.geral { padding: 12px 14px; border-radius: 10px; background: rgba(242, 114, 139, 0.1); width: 100%; }
 
 .aviso.sucesso { border-color: var(--marinho); background: var(--degrade); color: var(--nevoa); }
@@ -372,6 +424,11 @@ main { margin-left: var(--trilho); min-height: 100vh; outline: none; }
 @media (max-width: 1100px) { .contato-grade { grid-template-columns: 1fr; gap: 56px; } }
 
 /* ---------- Telas pequenas ---------- */
+
+@media (max-width: 420px) {
+  .barra { padding: 0 14px; }
+  .barra .marca-nome { display: none; }
+}
 
 @media (max-width: 720px) {
   body { font-size: 16px; }
