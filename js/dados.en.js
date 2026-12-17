@@ -143,6 +143,33 @@ window.ENLAB_EN = {
       papel: 'Full stack development (volunteer)',
       parceiro: 'Coro Alpha, church group',
     },
+    'fichas-clinicas': {
+      titulo: 'Clinical Forms: Clínica Digital UFPE',
+      resumo: 'Clinical form builder that lets UFPE’s teaching clinics create, approve and fill in their own templates.',
+      descricao: 'UFPE’s teaching clinics used a platform where they could not create their own form templates: each template depended on the platform team, and meanwhile forms were filled in text documents, outside the patient record. We built the Clinical Form Builder, a module of the Clínica Digital UFPE portal that lets each clinic build templates with a visual builder (sections, groups, drag and drop and 19 field types), link them to Brazilian public health system procedures (SIGTAP), set visibility rules and automatic calculations, take them through review, approval and versioned publishing, and fill them in on the patient record. The module runs as a microfrontend (Module Federation) inside the portal, with single sign-on via Keycloak and its own REST API and database. A project for the Software Development course (CIN0136) at CIn/UFPE, from October to December 2026, over 5 sprints with six pairs of students.',
+      papel: 'Full stack developer (Pair 1)',
+      parceiro: 'UFPE teaching clinics and NUTES (Telehealth Center of HC-UFPE)',
+      participacao: [
+        'Delivered the builder’s foundation with my classmate Eric, which the other five pairs built on, and the card view of the template library.',
+        'Set up the CI quality pipeline: merges are blocked when the API contract (OpenAPI + Orval client) or the database migrations are out of date.',
+        'Integrated Keycloak roles, mapping the clinic’s roles to module profiles without breaking existing users.',
+        'Made sure the production database starts with sample forms and fixed the 400 error in the SIGTAP search.',
+        'Wrote the architecture documentation: README, ADRs and C4 diagrams.',
+      ],
+      creditos: 'Software Development course (CIN0136), CIn/UFPE, taught by Professors Vinicius Garcia and Kiev Gama. Platform framework by Filipe Aguiar (HC-UFPE). Strong contributions from André Guilherme and Eliseu Brito. In partnership with UFPE’s teaching clinics and NUTES. The whole Form Builder team (six pairs).',
+      midia: {
+        descricaoVideo: 'Walkthrough of the Clinical Form Builder screens.',
+        galeria: [
+          { alt: 'Form builder with the “Motor assessment” section, four fields and the field type palette.' },
+          { alt: 'Template library in card view.' },
+          { alt: 'New template linked to a public health system procedure (SIGTAP).' },
+          { alt: 'Creating a field with visibility and required rules.' },
+          { alt: 'Supervisor approving or returning a template.' },
+          { alt: 'Template version history.' },
+          { alt: 'Filling in a published form on the patient record.' },
+        ],
+      },
+    },
     'localizacao-lora-pastagem': {
       titulo: 'Locating grazing animals with LoRa: ML versus analytical methods',
       resumo: 'Research at CIn/UFPE comparing RSSI/SNR fingerprinting with classical methods (TDOA, trilateration) in pastures with irregular terrain.',

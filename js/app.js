@@ -70,6 +70,10 @@
       papel: 'Papel',
       parceiro: 'Parceiro',
       tecnologias: 'Tecnologias',
+      minhaParticipacao: 'Minha participação',
+      creditos: 'Créditos',
+      galeria: 'Telas do projeto',
+      abrirImagem: 'Abrir imagem em tamanho real: ',
       orientacao: 'Orientação: ',
       palavrasChave: 'Palavras-chave',
       lerTrabalho: 'Ler o trabalho completo',
@@ -131,6 +135,10 @@
       papel: 'Role',
       parceiro: 'Partner',
       tecnologias: 'Technologies',
+      minhaParticipacao: 'My contribution',
+      creditos: 'Credits',
+      galeria: 'Project screens',
+      abrirImagem: 'Open full-size image: ',
       orientacao: 'Advisor: ',
       palavrasChave: 'Keywords',
       lerTrabalho: 'Read the full paper',
@@ -462,6 +470,29 @@
           (p.links.repositorio ? '<a href="' + esc(p.links.repositorio) + '" target="_blank" rel="noopener" tabindex="-1">' + t('verCodigo') + '</a>' : '') +
         '</p>';
       }
+      var m = p.midia || {};
+      var video = m.video
+        ? '<video class="projeto-video" controls muted playsinline preload="none"' +
+            (m.capa ? ' poster="' + esc(m.capa) + '"' : '') +
+            ' aria-label="' + esc(m.descricaoVideo || p.titulo) + '" tabindex="-1">' +
+            '<source src="' + esc(m.video) + '" type="video/mp4"></video>'
+        : '';
+      var participacao = (p.participacao && p.participacao.length)
+        ? '<div class="projeto-bloco"><h3>' + t('minhaParticipacao') + '</h3><ul class="participacao">' +
+            p.participacao.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
+          '</ul></div>'
+        : '';
+      var galeria = (m.galeria && m.galeria.length)
+        ? '<div class="projeto-bloco"><h3>' + t('galeria') + '</h3><ul class="galeria">' +
+            m.galeria.map(function (g) {
+              return '<li><a href="' + esc(g.src) + '" target="_blank" rel="noopener" tabindex="-1" aria-label="' + esc(t('abrirImagem') + g.alt) + '">' +
+                '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy"></a></li>';
+            }).join('') +
+          '</ul></div>'
+        : '';
+      var creditos = p.creditos
+        ? '<p class="creditos"><strong>' + t('creditos') + '.</strong> ' + esc(p.creditos) + '</p>'
+        : '';
       return '<li class="projeto">' +
         '<button type="button" class="cabeca" aria-expanded="false" aria-controls="' + det + '">' +
           '<span class="ano">' + p.ano + '</span>' +
@@ -476,7 +507,9 @@
         '</button>' +
         '<div class="detalhes" id="' + det + '" aria-hidden="true">' +
           '<div class="detalhes-interno">' +
+            video +
             '<p class="descricao">' + esc(p.descricao) + '</p>' +
+            participacao +
             '<dl class="ficha">' +
               '<div><dt>' + t('papel') + '</dt><dd>' + esc(p.papel) + '</dd></div>' +
               (p.parceiro ? '<div><dt>' + t('parceiro') + '</dt><dd>' + esc(p.parceiro) + '</dd></div>' : '') +
@@ -484,6 +517,8 @@
             '<ul class="etiquetas" aria-label="' + t('tecnologias') + '">' +
               p.stack.map(function (t) { return '<li class="etiqueta">' + esc(t) + '</li>'; }).join('') +
             '</ul>' +
+            galeria +
+            creditos +
             links +
           '</div>' +
         '</div>' +
@@ -510,7 +545,9 @@
     item.classList.toggle('aberto', aberto);
     item.querySelector('.cabeca').setAttribute('aria-expanded', String(aberto));
     item.querySelector('.detalhes').setAttribute('aria-hidden', String(!aberto));
-    item.querySelectorAll('.links a').forEach(function (a) { a.tabIndex = aberto ? 0 : -1; });
+    item.querySelectorAll('.links a, .galeria a, video').forEach(function (a) { a.tabIndex = aberto ? 0 : -1; });
+    var video = item.querySelector('video');
+    if (video && !aberto) video.pause();
   }
 
   /* ------------------------------------------------------------------ */

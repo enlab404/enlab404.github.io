@@ -217,6 +217,44 @@ window.ENLAB = {
 
     // ---------------- Acadêmicos ----------------
     {
+      slug: 'fichas-clinicas',
+      tipo: 'academico',
+      titulo: 'Fichas Clínicas: Clínica Digital UFPE',
+      resumo: 'Construtor de fichas clínicas que dá autonomia às clínicas-escola da UFPE para criar, aprovar e preencher seus próprios modelos.',
+      descricao: 'As clínicas-escola da UFPE usavam uma plataforma em que não conseguiam criar os próprios modelos de ficha: cada modelo dependia da equipe da plataforma e, enquanto isso, as fichas eram preenchidas em documentos de texto, fora do prontuário. Desenvolvemos o Construtor de Fichas Clínicas, módulo do portal Clínica Digital UFPE, que permite à própria clínica montar modelos com um construtor visual (seções, grupos, arrastar e soltar e 19 tipos de campo), vinculá-los a procedimentos do SUS (SIGTAP), definir regras de visibilidade e cálculos automáticos, passar por revisão, aprovação e publicação com versionamento e preenchê-los no prontuário do paciente. O módulo roda como microfrontend (Module Federation) dentro do portal, com login único via Keycloak, API REST e banco próprios. Projeto da disciplina Desenvolvimento de Software (CIN0136) do CIn/UFPE, de outubro a dezembro de 2026, em 5 sprints e seis duplas.',
+      ano: 2026,
+      papel: 'Desenvolvedor full stack (Dupla 1)',
+      parceiro: 'Clínicas-escola da UFPE e NUTES (Núcleo de Telessaúde do HC-UFPE)',
+      stack: ['React 19', 'Vite', 'Module Federation', 'Tailwind CSS', 'TanStack Query', 'Zod', 'NestJS 11', 'Prisma', 'PostgreSQL 16', 'OpenAPI + Orval', 'Keycloak', 'Docker', 'GitLab CI', 'Vitest', 'Playwright'],
+      situacao: 'Concluído',
+      links: {
+        demo: 'https://clindig.cin.ufpe.br/',
+        repositorio: 'https://gitlab.cin.ufpe.br/clinicadigitalufpe/clinicadigitalufpe-formularios',
+      },
+      participacao: [
+        'Entreguei a base do construtor, com o colega Eric, ponto de partida das outras cinco duplas, e a visão em cartões da biblioteca de modelos.',
+        'Criei a esteira de qualidade no CI: o merge é bloqueado se o contrato da API (OpenAPI + cliente Orval) ou as migrations do banco estiverem desatualizados.',
+        'Integrei os cargos do Keycloak, traduzindo os cargos da clínica em perfis do módulo sem quebrar quem já usava o sistema.',
+        'Garanti que o banco de produção nasça com fichas de exemplo e corrigi o erro 400 da busca SIGTAP.',
+        'Escrevi a documentação de arquitetura: README, ADRs e diagramas C4.',
+      ],
+      creditos: 'Disciplina Desenvolvimento de Software (CIN0136), CIn/UFPE, com os professores Vinicius Garcia e Kiev Gama. Framework da plataforma por Filipe Aguiar (HC-UFPE). Forte participação de André Guilherme e Eliseu Brito. Parceria com as clínicas-escola da UFPE e o NUTES. Equipe do Construtor de Fichas (seis duplas).',
+      midia: {
+        video: 'assets/projetos/fichas-clinicas/video.mp4',
+        capa: 'assets/projetos/fichas-clinicas/capa-video.jpg',
+        descricaoVideo: 'Demonstração das telas do Construtor de Fichas Clínicas.',
+        galeria: [
+          { src: 'assets/projetos/fichas-clinicas/montagem-com-campos-e-paleta.jpg', alt: 'Construtor de fichas com a seção "Avaliação motora", quatro campos e a paleta de tipos de campo.' },
+          { src: 'assets/projetos/fichas-clinicas/modelos-cartoes.jpg', alt: 'Biblioteca de modelos na visão em cartões.' },
+          { src: 'assets/projetos/fichas-clinicas/novo-modelo-escolher-sigtap.jpg', alt: 'Novo modelo vinculado a um procedimento do SUS (SIGTAP).' },
+          { src: 'assets/projetos/fichas-clinicas/novo-campo.jpg', alt: 'Criação de campo com regras de visibilidade e obrigatoriedade.' },
+          { src: 'assets/projetos/fichas-clinicas/supervisao-aprovar-ou-devolver.jpg', alt: 'Supervisão aprovando ou devolvendo um modelo.' },
+          { src: 'assets/projetos/fichas-clinicas/historico-de-versoes.jpg', alt: 'Histórico de versões do modelo.' },
+          { src: 'assets/projetos/fichas-clinicas/preenchimento-da-ficha.jpg', alt: 'Preenchimento de uma ficha publicada no prontuário do paciente.' },
+        ],
+      },
+    },
+    {
       slug: 'localizacao-lora-pastagem',
       tipo: 'academico',
       titulo: 'Localização de animais a pasto com LoRa: ML versus métodos analíticos',
